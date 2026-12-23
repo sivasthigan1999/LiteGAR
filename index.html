@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>LiteGAR: Input-Adaptive Fusion for Single-Stage Relational Reasoning in Group Activity Recognition</title>
+  <meta name="description" content="LiteGAR adaptively composes spatial, temporal and cross spatio-temporal evidence in a single relational stage, reaching 94.26% MCA on Volleyball with 13.38M parameters and 17.6 GFLOPs.">
+  <meta name="keywords" content="group activity recognition, relational reasoning, adaptive fusion, spatio-temporal transformer, Volleyball dataset, Collective Activity dataset, LiteGAR">
+  <meta name="author" content="Narthana Sivalingam, Santhirarajah Sivasthigan, Buddhi Wijenayake, Roshan Godaliyadda, Vijitha Herath, Parakrama Ekanayake">
+  <meta name="theme-color" content="#0a1030">
+
+  <!-- Social cards. Once the site is live, replace the image path with the absolute URL
+       (e.g. https://<user>.github.io/LiteGAR/assets/img/og-image.jpg) so link previews work everywhere. -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="LiteGAR: Input-Adaptive Fusion for Single-Stage Relational Reasoning">
+  <meta property="og:description" content="Effective relational composition can replace relational depth: input-adaptive S/T/C fusion in a single relational stage for group activity recognition.">
+  <meta property="og:image" content="assets/img/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+
+<body>
+  <a class="skip-link" href="#overview">Skip to content</a>
+
+  <!-- ============================== NAV ============================== -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a class="wordmark" href="#top" aria-label="LiteGAR, back to top"><span>Lite</span><b>GAR</b></a>
+      <nav class="nav__links" id="nav-links" aria-label="Sections">
+        <a href="#overview">Overview</a>
+        <a href="#video">Video</a>
+        <a href="#finding">Finding</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#analysis">Analysis</a>
+        <a href="#citation">Citation</a>
+      </nav>
+      <a class="btn btn--sm btn--light nav__cta" href="assets/paper/LiteGAR.pdf" target="_blank" rel="noopener">Paper</a>
+      <button class="nav__toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============================== HERO ============================== -->
+  <section class="hero" id="top">
+    <div class="hero__glow" aria-hidden="true"></div>
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <!-- Venue slot: replace the text below with e.g. "WACV 2027" once you want it shown. -->
+        <p class="eyebrow eyebrow--on-dark"><span class="dash"></span>Group Activity Recognition</p>
+
+        <h1 class="hero__title"><span>Lite</span><b>GAR</b></h1>
+        <p class="hero__subtitle">Input-Adaptive Fusion for Single-Stage Relational Reasoning in Group Activity Recognition</p>
+
+        <svg class="converge" viewBox="0 0 400 34" aria-hidden="true" focusable="false">
+          <path class="converge__s" d="M0 6 C 120 6, 170 17, 250 17" />
+          <path class="converge__t" d="M0 17 L 250 17" />
+          <path class="converge__c" d="M0 28 C 120 28, 170 17, 250 17" />
+          <path class="converge__f" d="M250 17 L 372 17" />
+          <rect class="converge__token" x="372" y="6" width="22" height="22" rx="6" />
+        </svg>
+
+        <!-- Authors: wrap a name in <a href="..."> to link a homepage / Scholar profile. -->
+        <ul class="authors" aria-label="Authors">
+          <li>Narthana Sivalingam<sup>*</sup></li>
+          <li>Santhirarajah Sivasthigan<sup>*</sup></li>
+          <li>Buddhi Wijenayake</li>
+          <li>Roshan Godaliyadda</li>
+          <li>Vijitha Herath</li>
+          <li>Parakrama Ekanayake</li>
+        </ul>
+        <p class="affil">University of Peradeniya <span class="affil__note"><sup>*</sup>Equal contribution</span></p>
+
+        <div class="hero__actions">
+          <a class="btn btn--light" href="assets/paper/LiteGAR.pdf" target="_blank" rel="noopener">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.5h6.5L15.5 6.5V17a.5.5 0 0 1-.5.5H5a.5.5 0 0 1-.5-.5V3a.5.5 0 0 1 .5-.5Z"/><path d="M11.5 2.5v4h4M7.5 10.5h5M7.5 13.5h5"/></svg>
+            Paper
+          </a>
+          <a class="btn btn--ghost" href="#video">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4.8v10.4a.5.5 0 0 0 .77.42l8-5.2a.5.5 0 0 0 0-.84l-8-5.2A.5.5 0 0 0 7 4.8Z"/></svg>
+            Video
+          </a>
+          <!-- Code: when the repository is public, set href to its URL and delete class "is-soon",
+               aria-disabled and the <em> tag. -->
+          <a class="btn btn--ghost is-soon" href="#" aria-disabled="true">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 6-4 4 4 4M13 6l4 4-4 4M11.2 4.5 8.8 15.5"/></svg>
+            Code <em>soon</em>
+          </a>
+          <a class="btn btn--ghost" href="#citation">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 11.5c0-3 1.4-5 4-6M4 11.5h3.5V15H4v-3.5ZM11.5 11.5c0-3 1.4-5 4-6M11.5 11.5H15V15h-3.5v-3.5Z"/></svg>
+            BibTeX
+          </a>
+        </div>
+      </div>
+
+      <figure class="hero__visual" aria-hidden="true">
+        <div class="hero__axes">
+          <span class="axis-label axis-label--x">actors <i>m</i> &rarr;</span>
+          <span class="axis-label axis-label--y">time <i>t</i> &rarr;</span>
+          <div class="mixgrid mixgrid--hero" id="hero-grid" data-rows="5" data-cols="7"></div>
+        </div>
+        <figcaption>
+          <span class="key"><i class="sw sw--s"></i>Spatial</span>
+          <span class="key"><i class="sw sw--t"></i>Temporal</span>
+          <span class="key"><i class="sw sw--c"></i>Cross</span>
+          <span class="hero__visual-note">one S/T/C mixture per actor&ndash;time token</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="container">
+      <dl class="statstrip">
+        <div class="stat">
+          <dt>Relational stages</dt>
+          <dd class="stat__value">1</dd>
+          <dd class="stat__note">Input-adaptive fusion at <span class="nowrap">L = 1</span></dd>
+        </div>
+        <div class="stat">
+          <dt>Volleyball MCA</dt>
+          <dd class="stat__value">94.26<small>%</small></dd>
+          <dd class="stat__note">ResNet-18, RGB only</dd>
+        </div>
+        <div class="stat">
+          <dt>Parameters</dt>
+          <dd class="stat__value">13.38<small>M</small></dd>
+          <dd class="stat__note">&asymp;45% fewer than the <span class="nowrap">L = 8</span> model</dd>
+        </div>
+        <div class="stat">
+          <dt>GFLOPs</dt>
+          <dd class="stat__value">17.6</dd>
+          <dd class="stat__note">Prior RGB methods report 307&ndash;970</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <main>
+    <!-- ============================== OVERVIEW ============================== -->
+    <section class="section" id="overview">
+      <div class="container">
+        <div class="split">
+          <div class="split__main reveal">
+            <p class="eyebrow"><span class="dash"></span>01 &mdash; Overview</p>
+            <h2>Effective composition can replace relational depth.</h2>
+            <p class="lead">Group activity recognition models keep stacking relational layers. We ask a different question: once spatial, temporal and cross spatio-temporal evidence has been built, <em>how should it be combined</em>, and how does that choice change the depth a model needs?</p>
+
+            <h3 class="h-label">Abstract</h3>
+            <p class="abstract">Group activity recognition (GAR) requires combining complementary interactions across actors and time. While prior work has largely focused on constructing increasingly expressive relational representations, less is understood about how their composition affects the depth required for relational reasoning. We study this question using spatial, temporal, and cross spatio-temporal (S/T/C) relational streams while keeping the underlying relational operators fixed and varying only their fusion. We uncover a clear fusion&ndash;depth relationship: uniform fusion benefits from deep relational stacks, static fusion requires fewer stages, whereas input-adaptive fusion reaches the strong-performance regime within a single relational stage, with no consistent benefit from additional depth. Controlled analyses further support that this behavior depends on matching the relational composition to the input rather than simply increasing processing depth or model capacity. This finding leads to LiteGAR, which adaptively composes S/T/C evidence in a single relational stage, substantially reducing relational computation and model complexity while retaining competitive RGB-based recognition accuracy on Volleyball and Collective Activity across two visual backbones. Our results show that effective relational composition can replace unnecessary relational depth, enabling lightweight yet strong group activity recognition.</p>
+          </div>
+
+          <aside class="split__side reveal" aria-label="Contributions">
+            <h3 class="h-label">Contributions</h3>
+            <ol class="contrib">
+              <li>
+                <span class="contrib__n">1</span>
+                <div>
+                  <h4>Structure, fusion and depth, separated</h4>
+                  <p>The S/T/C relation taxonomy gives a common basis for comparing uniform, static and input-adaptive composition with the relational operators held fixed.</p>
+                </div>
+              </li>
+              <li>
+                <span class="contrib__n">2</span>
+                <div>
+                  <h4>A fusion&ndash;depth relationship</h4>
+                  <p>Fixed mixtures benefit from deeper processing. Input-adaptive fusion reaches the strongest regime in a single stage, and controlled interventions trace this to input-matched composition.</p>
+                </div>
+              </li>
+              <li>
+                <span class="contrib__n">3</span>
+                <div>
+                  <h4>LiteGAR</h4>
+                  <p>A single-stage framework with a favorable accuracy&ndash;complexity trade-off on two benchmarks and two visual backbones.</p>
+                </div>
+              </li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== VIDEO ============================== -->
+    <section class="section section--dark" id="video">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow eyebrow--on-dark"><span class="dash"></span>02 &mdash; Explainer</p>
+          <h2>The architecture in two minutes</h2>
+          <p class="section__sub">A silent animated walkthrough: from a clip to actor tokens, the three relational streams, the adaptive gate, and what we found.</p>
+        </div>
+
+        <div class="player reveal">
+          <video id="explainer" controls playsinline preload="metadata" poster="assets/img/video-poster.jpg">
+            <source src="assets/video/litegar-explainer.mp4" type="video/mp4">
+            Your browser does not support embedded video. <a href="assets/video/litegar-explainer.mp4">Download the explainer (MP4)</a>.
+          </video>
+        </div>
+
+        <div class="chapters reveal" id="chapters" role="group" aria-label="Video chapters">
+          <button type="button" class="chapter" data-t="5.5"><span class="chapter__n">01</span><span class="chapter__name">Input</span><span class="chapter__time">0:05</span></button>
+          <button type="button" class="chapter" data-t="16.5"><span class="chapter__n">02</span><span class="chapter__name">Tokens</span><span class="chapter__time">0:16</span></button>
+          <button type="button" class="chapter" data-t="25"><span class="chapter__n">03</span><span class="chapter__name">Relations</span><span class="chapter__time">0:25</span></button>
+          <button type="button" class="chapter" data-t="57"><span class="chapter__n">04</span><span class="chapter__name">Fusion</span><span class="chapter__time">0:57</span></button>
+          <button type="button" class="chapter" data-t="77"><span class="chapter__n">05</span><span class="chapter__name">Prediction</span><span class="chapter__time">1:17</span></button>
+          <button type="button" class="chapter" data-t="86.5"><span class="chapter__n">06</span><span class="chapter__name">Findings</span><span class="chapter__time">1:26</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== FINDING ============================== -->
+    <section class="section" id="finding">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow"><span class="dash"></span>03 &mdash; Central finding</p>
+          <h2>Fusion governs relational depth</h2>
+          <p class="section__sub">Same S/T/C streams, same relational operators. Only the fusion policy changes, and with it the number of relational stages a model needs.</p>
+        </div>
+
+        <div class="filters reveal" role="group" aria-label="Chart settings">
+          <div class="seg" role="radiogroup" aria-label="Dataset" data-group="dataset">
+            <button type="button" role="radio" aria-checked="true" data-value="vb">Volleyball</button>
+            <button type="button" role="radio" aria-checked="false" data-value="ca">Collective Activity</button>
+          </div>
+          <div class="seg" role="radiogroup" aria-label="Backbone" data-group="backbone">
+            <button type="button" role="radio" aria-checked="true" data-value="r18">ResNet-18</button>
+            <button type="button" role="radio" aria-checked="false" data-value="inc">Inception-v3</button>
+          </div>
+        </div>
+
+        <div class="finding reveal">
+          <div class="card chartcard">
+            <div class="chartcard__head">
+              <div>
+                <h3 id="depth-title">Accuracy vs. relational depth</h3>
+                <p class="chartcard__sub" id="depth-sub">Volleyball &middot; ResNet-18 &middot; MCA (%)</p>
+              </div>
+              <ul class="legend" aria-label="Legend">
+                <li><svg viewBox="0 0 30 12" aria-hidden="true"><path d="M1 6h28" stroke="var(--ours)" stroke-width="2.5"/><circle cx="15" cy="6" r="4.5" fill="var(--ours)" stroke="#fff" stroke-width="1.5"/></svg>Input-adaptive (LiteGAR)</li>
+                <li><svg viewBox="0 0 30 12" aria-hidden="true"><path d="M1 6h28" stroke="var(--static)" stroke-width="2"/><path d="M15 1.2 19.8 6 15 10.8 10.2 6Z" fill="var(--static)" stroke="#fff" stroke-width="1.5"/></svg>Static</li>
+                <li><svg viewBox="0 0 30 12" aria-hidden="true"><path d="M1 6h28" stroke="var(--uniform)" stroke-width="2"/><rect x="11" y="2" width="8" height="8" fill="var(--uniform)" stroke="#fff" stroke-width="1.5"/></svg>Uniform</li>
+                <li><svg viewBox="0 0 30 12" aria-hidden="true"><path d="M1 6h28" stroke="var(--ink-3)" stroke-width="1.5" stroke-dasharray="6 4"/></svg>Adaptive at L = 1</li>
+              </ul>
+            </div>
+            <div class="chart" id="depth-chart"></div>
+            <details class="tableview">
+              <summary>View as table</summary>
+              <div class="table-scroll"><table class="data" id="depth-table"></table></div>
+            </details>
+          </div>
+
+          <aside class="card gains" aria-live="polite">
+            <h3>What extra depth buys</h3>
+            <p class="gains__sub" id="gains-sub">Best accuracy over L = 1&hellip;8, compared with L = 1.</p>
+            <ul class="gains__list" id="gains-list"></ul>
+            <p class="gains__note">With a fixed mixture, most of the accuracy arrives only with depth. With an input-adaptive mixture it is already there at L = 1.</p>
+          </aside>
+        </div>
+
+        <div class="trio reveal">
+          <article class="policy policy--uniform">
+            <div class="policy__stack" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div>
+              <h4>Uniform fusion</h4>
+              <p>Equal, fixed weights for S, T and C. Benefits from a <strong>deep relational stack</strong>.</p>
+            </div>
+          </article>
+          <article class="policy policy--static">
+            <div class="policy__stack" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="half"></i><i class="half"></i><i class="off"></i><i class="off"></i></div>
+            <div>
+              <h4>Static fusion</h4>
+              <p>One learned mixture shared by every video. Reaches the strong regime with <strong>fewer stages</strong>.</p>
+            </div>
+          </article>
+          <article class="policy policy--adaptive">
+            <div class="policy__stack" aria-hidden="true"><i></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i></div>
+            <div>
+              <h4>Input-adaptive fusion</h4>
+              <p>A mixture predicted from the current input. Strong within a <strong>single stage</strong>, with no consistent gain from more.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== METHOD ============================== -->
+    <section class="section section--soft" id="method">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow"><span class="dash"></span>04 &mdash; Method</p>
+          <h2>One relational stage, three streams, one gate</h2>
+          <p class="section__sub">LiteGAR separates relational reasoning into <em>relation construction</em> and <em>relation fusion</em>, and performs both exactly once.</p>
+        </div>
+
+        <!-- Pipeline -->
+        <div class="block reveal">
+          <figure class="figure">
+            <button class="zoom" type="button" data-zoom="assets/img/fig-pipeline.png" aria-label="Enlarge the pipeline figure">
+              <img src="assets/img/fig-pipeline.png" width="2200" height="1168" loading="lazy"
+                   alt="LiteGAR pipeline: video frames pass through a feature extractor to form an actor–time feature tensor; a learnable global token is concatenated; a single-stage relational block with adaptive fusion processes the tokens; the global token is extracted, temporally aggregated, and classified by an MLP.">
+            </button>
+            <figcaption><b>Overall pipeline.</b> Actor features are organized over time and entities, augmented with a learnable global token, processed by a single structured relational block, and temporally aggregated for group activity prediction.</figcaption>
+          </figure>
+
+          <ol class="steps">
+            <li>
+              <span class="steps__n">1</span>
+              <h4>Actor tokens</h4>
+              <p>A visual backbone extracts features for \(M\) actors over \(T\) frames and projects them to dimension \(D\), giving \(Z_0 \in \mathbb{R}^{T\times M\times D}\).</p>
+            </li>
+            <li>
+              <span class="steps__n">2</span>
+              <h4>Global token</h4>
+              <p>A learnable global token is appended at each time step: \(Z \in \mathbb{R}^{T\times (M+1)\times D}\). It accumulates group-level context.</p>
+            </li>
+            <li>
+              <span class="steps__n">3</span>
+              <h4>Single relational stage</h4>
+              <p>Spatial, temporal and cross spatio-temporal evidence is constructed, then combined token by token with an input-adaptive gate.</p>
+            </li>
+            <li>
+              <span class="steps__n">4</span>
+              <h4>Prediction</h4>
+              <p>The global token and pooled actor tokens are combined per frame, aggregated with temporal attention pooling, and classified by an MLP.</p>
+            </li>
+          </ol>
+        </div>
+
+        <!-- S/T/C explorer -->
+        <div class="block reveal">
+          <div class="block__head">
+            <h3>Every pair of actor&ndash;time tokens is S, T or C</h3>
+            <p>Two distinct observations \((t, m)\) and \((t', m')\) can differ in actor, in time, or in both. These three cases exhaust all non-self pairwise configurations of the actor&ndash;time grid, so they give a common basis for studying how relational evidence should be composed.</p>
+          </div>
+
+          <div class="panel explorer">
+            <div class="explorer__stage">
+              <p class="explorer__hint" id="stc-hint">Hover, tap or use the arrow keys to move the reference token.</p>
+              <div class="stc-wrap">
+                <span class="axis-label axis-label--x">actors <i>m</i> &rarr;</span>
+                <span class="axis-label axis-label--y">time <i>t</i> &rarr;</span>
+                <div class="stc" id="stc-grid" role="group" aria-label="Actor–time token grid" aria-describedby="stc-hint"></div>
+              </div>
+              <p class="explorer__readout" id="stc-readout" aria-live="polite"></p>
+            </div>
+
+            <ul class="rels" id="stc-legend">
+              <li class="rel" data-rel="s" tabindex="0">
+                <span class="rel__badge rel__badge--s">S</span>
+                <div>
+                  <h4>Spatial</h4>
+                  <p>Same frame, different actors</p>
+                </div>
+                <span class="rel__eq">\(t = t',\; m \neq m'\)</span>
+              </li>
+              <li class="rel" data-rel="t" tabindex="0">
+                <span class="rel__badge rel__badge--t">T</span>
+                <div>
+                  <h4>Temporal</h4>
+                  <p>Same actor, different frames</p>
+                </div>
+                <span class="rel__eq">\(t \neq t',\; m = m'\)</span>
+              </li>
+              <li class="rel" data-rel="c" tabindex="0">
+                <span class="rel__badge rel__badge--c">C</span>
+                <div>
+                  <h4>Cross spatio-temporal</h4>
+                  <p>Different actors, different frames</p>
+                </div>
+                <span class="rel__eq">\(t \neq t',\; m \neq m'\)</span>
+              </li>
+              <li class="rel rel--note">
+                <span class="rel__badge rel__badge--g">g</span>
+                <div>
+                  <h4>Global token</h4>
+                  <p>Outside the taxonomy, but kept in the attention tensors to gather group-level context.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Relational stage -->
+        <div class="block reveal">
+          <div class="block__head">
+            <h3>Constructing the three streams</h3>
+            <p>Spatial and temporal evidence come from multi-head self-attention along the actor and time axes. Cross spatio-temporal evidence is obtained by coupling the two in both directions with cross-attention.</p>
+          </div>
+
+          <div class="eqrow">
+            <div class="eq eq--s">
+              <span class="eq__tag">Spatial stream</span>
+              \[ Y_{\mathrm{sp}}[t,:,:] = \operatorname{MHA}\big(Z[t,:,:],\, Z[t,:,:],\, Z[t,:,:]\big) \]
+            </div>
+            <div class="eq eq--t">
+              <span class="eq__tag">Temporal stream</span>
+              \[ Y_{\mathrm{tm}}[:,j,:] = \operatorname{MHA}\big(Z[:,j,:],\, Z[:,j,:],\, Z[:,j,:]\big) \]
+            </div>
+            <div class="eq eq--c">
+              <span class="eq__tag">Cross stream</span>
+              \[ Y_{\mathrm{cr}} = \tfrac{1}{2}\big(\operatorname{MHA}(Y_{\mathrm{sp}}, Y_{\mathrm{tm}}, Y_{\mathrm{tm}}) + \operatorname{MHA}(Y_{\mathrm{tm}}, Y_{\mathrm{sp}}, Y_{\mathrm{sp}})\big) \]
+            </div>
+          </div>
+
+          <figure class="figure">
+            <button class="zoom" type="button" data-zoom="assets/img/fig-relational-stage.png" aria-label="Enlarge the relational stage figure">
+              <img src="assets/img/fig-relational-stage.png" width="2200" height="1519" loading="lazy"
+                   alt="The single structured relational stage of LiteGAR: spatial self-attention, temporal self-attention and bidirectional cross-attention produce three streams; they are concatenated along the feature axis and passed to a one-layer token-wise adaptive gate (linear 3D to 3, softmax) whose weights mix the streams, followed by residual connection, layer norm and FFN.">
+            </button>
+            <figcaption><b>Single structured relational stage.</b> Spatial and temporal self-attention construct complementary representations, bidirectional cross-attention couples them, and input-adaptive fusion combines the resulting spatial, temporal and cross spatio-temporal evidence.</figcaption>
+          </figure>
+        </div>
+
+        <!-- Fusion policies -->
+        <div class="block reveal">
+          <div class="block__head">
+            <h3>Three ways to mix the same evidence</h3>
+            <p>All three policies receive identical streams \(Y_{\mathrm{sp}}, Y_{\mathrm{tm}}, Y_{\mathrm{cr}}\). They differ only in how the contributions are decided: equal, learned but input-independent, or predicted from the input.</p>
+          </div>
+
+          <div class="panel mixer">
+            <div class="mixer__bar">
+              <span class="mixer__label">Input clip</span>
+              <div class="seg seg--dark" role="radiogroup" aria-label="Input clip" id="clip-seg">
+                <button type="button" role="radio" aria-checked="true" data-value="0">A</button>
+                <button type="button" role="radio" aria-checked="false" data-value="1">B</button>
+                <button type="button" role="radio" aria-checked="false" data-value="2">C</button>
+              </div>
+              <span class="mixer__note">Schematic. Stripe widths are illustrative weights, not measurements.</span>
+            </div>
+
+            <div class="mixer__grid">
+              <article class="mixcard">
+                <header>
+                  <h4>Uniform</h4>
+                  <p>Equal weights, never learned</p>
+                </header>
+                <div class="mixgrid mixgrid--sm" id="mix-uniform" data-rows="4" data-cols="6" aria-hidden="true"></div>
+                <div class="mixcard__eq">\[ F_{\mathrm{uni}} = \tfrac{1}{3}\big(Y_{\mathrm{sp}} + Y_{\mathrm{tm}} + Y_{\mathrm{cr}}\big) \]</div>
+              </article>
+              <article class="mixcard">
+                <header>
+                  <h4>Static</h4>
+                  <p>One learned mixture for all inputs</p>
+                </header>
+                <div class="mixgrid mixgrid--sm" id="mix-static" data-rows="4" data-cols="6" aria-hidden="true"></div>
+                <div class="mixcard__eq">\[ F_{\mathrm{sta}} = \alpha_{\mathrm{sp}} Y_{\mathrm{sp}} + \alpha_{\mathrm{tm}} Y_{\mathrm{tm}} + \alpha_{\mathrm{cr}} Y_{\mathrm{cr}} \]</div>
+              </article>
+              <article class="mixcard mixcard--ours">
+                <header>
+                  <h4>Input-adaptive <span class="tag">LiteGAR</span></h4>
+                  <p>A weight per token, predicted from the input</p>
+                </header>
+                <div class="mixgrid mixgrid--sm" id="mix-adaptive" data-rows="4" data-cols="6" aria-hidden="true"></div>
+                <div class="mixcard__eq">\[ F_{\mathrm{ada}} = G_{\mathrm{sp}} \odot Y_{\mathrm{sp}} + G_{\mathrm{tm}} \odot Y_{\mathrm{tm}} + G_{\mathrm{cr}} \odot Y_{\mathrm{cr}} \]</div>
+              </article>
+            </div>
+          </div>
+
+          <div class="gate">
+            <div class="gate__text">
+              <h4>The gate is one linear layer</h4>
+              <p>The three streams are concatenated along the feature axis and a single linear layer followed by a softmax predicts three weights at every actor&ndash;time position. The weights sum to one per token. This is <em>Adaptive-1</em>, the gate used in LiteGAR; deeper gate predictors (Adaptive-2 to -4) bring no consistent improvement.</p>
+            </div>
+            <div class="gate__eq">
+              \[ G = \operatorname{Softmax}\big(Y_{\mathrm{cat}} W_g + b_g\big) \]
+              \[ G \in \mathbb{R}^{T\times (M+1)\times 3} \]
+              \[ W_g \in \mathbb{R}^{3D\times 3}, \quad b_g \in \mathbb{R}^{3} \]
+            </div>
+          </div>
+
+          <figure class="figure figure--wide">
+            <button class="zoom" type="button" data-zoom="assets/img/fig-fusion-policies.png" aria-label="Enlarge the fusion policies figure">
+              <img src="assets/img/fig-fusion-policies.png" width="2200" height="781" loading="lazy"
+                   alt="Three fusion gates side by side. Uniform gate multiplies spatial, cross and temporal streams by one third each and sums them. Static gate uses three learned scalar weights. Adaptive gate concatenates the streams, passes them through an MLP and softmax, and uses the predicted token-wise weights.">
+            </button>
+            <figcaption><b>Relational fusion policies.</b> Uniform fusion assigns equal contributions, static fusion learns one input-independent mixture, and input-adaptive fusion predicts token-wise weights from the current relational evidence.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== RESULTS ============================== -->
+    <section class="section" id="results">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow"><span class="dash"></span>05 &mdash; Results</p>
+          <h2>Competitive accuracy at a fraction of the compute</h2>
+          <p class="section__sub">RGB-only comparison under the standard Volleyball and Collective Activity protocols. All LiteGAR results are averaged over five random seeds.</p>
+        </div>
+
+        <div class="tradeoff reveal">
+          <div class="card chartcard">
+            <div class="chartcard__head">
+              <div>
+                <h3>Accuracy vs. parameters on Volleyball</h3>
+                <p class="chartcard__sub">MCA (%) against total parameters. Bubble area is proportional to GFLOPs; up and to the left is better.</p>
+              </div>
+              <ul class="legend" aria-label="Legend">
+                <li><svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="var(--ours)"/></svg>LiteGAR (ours)</li>
+                <li><svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="var(--context)"/></svg>Prior RGB methods</li>
+              </ul>
+            </div>
+            <div class="chart-scroll">
+              <div class="chart chart--bubble" id="bubble-chart"></div>
+            </div>
+            <p class="chart-hint">Swipe sideways to see the whole chart.</p>
+          </div>
+
+          <aside class="tiles" aria-label="LiteGAR with ResNet-18">
+            <p class="tiles__label">LiteGAR &middot; ResNet-18</p>
+            <div class="tile">
+              <span class="tile__label">MCA on Volleyball</span>
+              <span class="tile__value">94.26<small>%</small></span>
+              <span class="tile__note">Merged MCA 95.8%</span>
+            </div>
+            <div class="tile">
+              <span class="tile__label">MPCA on Collective Activity</span>
+              <span class="tile__value">96.32<small>%</small></span>
+              <span class="tile__note">RGB only</span>
+            </div>
+            <div class="tile">
+              <span class="tile__label">Parameters</span>
+              <span class="tile__value">13.38<small>M</small></span>
+              <span class="tile__note">One relational stage</span>
+            </div>
+            <div class="tile">
+              <span class="tile__label">GFLOPs</span>
+              <span class="tile__value">17.6</span>
+              <span class="tile__note">Prior RGB methods: 307&ndash;970</span>
+            </div>
+            <p class="tiles__foot">With Inception-v3: 95.35% MCA and 97.58% MPCA at 24.29M parameters and 267 GFLOPs.</p>
+          </aside>
+        </div>
+
+        <!-- Table 4 -->
+        <div class="block reveal">
+          <div class="block__head">
+            <h3>Comparison with previous methods</h3>
+            <p>RGB-based variants only, without additional optical-flow or pose inputs. The best value in each column is in bold.</p>
+          </div>
+          <div class="card tablecard">
+            <div class="table-scroll">
+              <table class="data data--sota" id="sota-table">
+                <thead>
+                  <tr>
+                    <th rowspan="2" scope="col">Method</th>
+                    <th colspan="5" scope="colgroup" class="grp">Volleyball</th>
+                    <th colspan="2" scope="colgroup" class="grp">Collective Activity</th>
+                  </tr>
+                  <tr>
+                    <th scope="col" class="txt">Backbone</th>
+                    <th scope="col">MCA</th>
+                    <th scope="col">Merged MCA</th>
+                    <th scope="col">Params</th>
+                    <th scope="col">GFLOPs</th>
+                    <th scope="col" class="txt sep">Backbone</th>
+                    <th scope="col">MPCA</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+          <p class="footnote">Prior works differ in backbone, preprocessing and complexity accounting, so parameter and GFLOP values are cross-paper comparisons rather than implementation-matched measurements.</p>
+        </div>
+
+        <!-- Table 1 heat table -->
+        <div class="block reveal">
+          <div class="block__head block__head--row">
+            <div>
+              <h3>Relational structure, fusion and depth</h3>
+              <p>The full ablation. Depth helps incomplete structures but does not consistently lift them into the strongest regime. With the complete S/T/C basis, the depth needed shrinks as the fusion becomes more flexible.</p>
+            </div>
+            <div class="seg" role="radiogroup" aria-label="Backbone for the ablation table" data-group="ablation-backbone">
+              <button type="button" role="radio" aria-checked="true" data-value="r18">ResNet-18</button>
+              <button type="button" role="radio" aria-checked="false" data-value="inc">Inception-v3</button>
+            </div>
+          </div>
+          <div class="card tablecard">
+            <div class="table-scroll">
+              <table class="data heat" id="ablation-table"></table>
+            </div>
+            <div class="heat__legend">
+              <span>Lower</span><i class="heat__ramp" aria-hidden="true"></i><span>Higher accuracy (shaded per dataset)</span>
+              <span class="heat__key"><i class="heat__ring" aria-hidden="true"></i>LiteGAR configuration</span>
+              <span class="heat__base" id="ablation-base"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Setup -->
+        <details class="setup reveal">
+          <summary>Experimental setup</summary>
+          <dl class="setup__grid">
+            <div><dt>Volleyball</dt><dd>4,830 clips from 55 videos, eight group-activity classes, standard 3,493 / 1,337 train/test split. Metrics: MCA and Merged MCA. \(T = 9\) centre-aligned frames, up to 13 actors.</dd></div>
+            <div><dt>Collective Activity</dt><dd>2,481 clips from 44 videos, five original group-activity labels, standard split of 32 training and 12 test videos. Metric: MPCA. \(T = 10\) frames, up to 14 actors.</dd></div>
+            <div><dt>Backbones</dt><dd>ImageNet-pretrained ResNet-18 (128&times;64 actor crops) and Inception-v3 (224&times;112 crops) on ground-truth boxes, projected to \(D = 256\). Actor tokens combine appearance, bounding-box, temporal and track-identity embeddings.</dd></div>
+            <div><dt>Relational stage</dt><dd>8 attention heads, FFN dimension 1024, dropout 0.2, stochastic depth 0.1. LiteGAR uses Adaptive-1 with \(L = 1\); deeper stacks appear only in the controlled depth analysis.</dd></div>
+            <div><dt>Training</dt><dd>End-to-end with a single cross-entropy loss on the group activity. AdamW, weight decay \(10^{-2}\), learning rate \(10^{-5}\) for the backbone and \(10^{-4}\) elsewhere, cosine schedule with two warm-up epochs, 100 epochs.</dd></div>
+            <div><dt>Hardware</dt><dd>PyTorch on NVIDIA RTX 6000 Ada GPUs.</dd></div>
+          </dl>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============================== ANALYSIS ============================== -->
+    <section class="section section--soft" id="analysis">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow"><span class="dash"></span>06 &mdash; Analysis</p>
+          <h2>Why is a single stage enough?</h2>
+          <p class="section__sub">Three controlled interventions test whether the single-stage behavior comes from matching the mixture to the input, or simply from more processing or more parameters.</p>
+        </div>
+
+        <!-- A: gate shuffle -->
+        <article class="probe reveal">
+          <div class="probe__text">
+            <span class="probe__n">A</span>
+            <h3>Shuffle the gates between videos</h3>
+            <p>At evaluation, every predicted gate tensor \(G\) is kept intact but randomly exchanged between videos, \(G \rightarrow G_{\pi}\). If the model only needed <em>some</em> plausible mixture, nothing should change.</p>
+            <p>Instead, accuracy falls across depths, datasets, backbones and gate variants, by roughly 4 to 5.4 points already at \(L = 1\). The drop generally grows with depth even though deeper adaptive models are not more accurate.</p>
+            <p class="probe__take"><b>Takeaway.</b> Adaptive fusion relies on the composition predicted for its own input.</p>
+          </div>
+          <figure class="figure probe__fig">
+            <button class="zoom" type="button" data-zoom="assets/img/fig-gate-shuffle.png" aria-label="Enlarge the gate shuffling figure">
+              <img src="assets/img/fig-gate-shuffle.png" width="2000" height="1223" loading="lazy"
+                   alt="Heatmaps of the accuracy drop in percentage points after shuffling adaptive gates across inputs, for Adaptive-1 to Adaptive-4 on Volleyball and Collective Activity with ResNet-18 and Inception-v3, at relational depths L1 to L8. Drops are about 4 to 5 points at L1 and increase with depth, reaching about 25 points for some Inception-v3 configurations.">
+            </button>
+            <figcaption><b>Input-specific gate intervention.</b> Accuracy drop (percentage points) after shuffling adaptive gates across inputs; larger drops indicate stronger dependence on input-matched fusion.</figcaption>
+          </figure>
+        </article>
+
+        <!-- B: block sharing -->
+        <article class="probe reveal">
+          <div class="probe__text">
+            <span class="probe__n">B</span>
+            <h3>Repeat one block instead of stacking new ones</h3>
+            <p>Fix the depth at \(L = 8\) and vary the number of independently learned blocks \(U \in \{1, 2, 4, 8\}\), reusing each block as needed. Computational depth stays constant while parameter sharing is relaxed.</p>
+            <p>Uniform and static fusion stay weak when the same block is reused and improve only as more unique blocks are introduced. Adaptive fusion shows no consistent benefit.</p>
+            <p class="probe__take"><b>Takeaway.</b> Repeated application of a shared block alone cannot explain the benefit of depth.</p>
+          </div>
+          <div class="card chartcard probe__fig">
+            <div class="chartcard__head">
+              <div>
+                <h3>Accuracy vs. unique blocks at L = 8</h3>
+                <p class="chartcard__sub" id="blocks-sub">Volleyball &middot; ResNet-18 &middot; MCA (%)</p>
+              </div>
+              <div class="seg seg--sm" role="radiogroup" aria-label="Backbone for the block-sharing chart" data-group="blocks-backbone">
+                <button type="button" role="radio" aria-checked="true" data-value="r18">ResNet-18</button>
+                <button type="button" role="radio" aria-checked="false" data-value="inc">Inception-v3</button>
+              </div>
+            </div>
+            <ul class="legend legend--row" aria-label="Legend">
+              <li><svg viewBox="0 0 30 12" aria-hidden="true"><path d="M1 6h28" stroke="var(--ours)" stroke-width="2.5"/><circle cx="15" cy="6" r="4.5" fill="var(--ours)" stroke="#fff" stroke-width="1.5"/></svg>Adaptive-1</li>
+              <li><svg viewBox="0 0 30 12" aria-hidden="true"><path d="M1 6h28" stroke="var(--static)" stroke-width="2"/><path d="M15 1.2 19.8 6 15 10.8 10.2 6Z" fill="var(--static)" stroke="#fff" stroke-width="1.5"/></svg>Static</li>
+              <li><svg viewBox="0 0 30 12" aria-hidden="true"><path d="M1 6h28" stroke="var(--uniform)" stroke-width="2"/><rect x="11" y="2" width="8" height="8" fill="var(--uniform)" stroke="#fff" stroke-width="1.5"/></svg>Uniform</li>
+              <li><svg viewBox="0 0 30 12" aria-hidden="true"><path d="M1 6h28" stroke="var(--ink-3)" stroke-width="1.5" stroke-dasharray="6 4"/></svg>Adaptive-1 at L = 1</li>
+            </ul>
+            <div class="chart" id="blocks-chart"></div>
+            <details class="tableview">
+              <summary>View as table</summary>
+              <div class="table-scroll"><table class="data" id="blocks-table"></table></div>
+            </details>
+          </div>
+        </article>
+
+        <!-- C: parameter matched -->
+        <article class="probe reveal">
+          <div class="probe__text">
+            <span class="probe__n">C</span>
+            <h3>Give a single stage the parameters of eight</h3>
+            <p>Keep \(L = 1\), so only one relational transformation is performed, and widen the uniform and static models to about 24.13M parameters, matching the original \(L = 8\) model. Four widening strategies place the extra capacity in different components.</p>
+            <p>None of them recovers the accuracy that deeper models reach with stage-specific blocks, while the original single-stage adaptive model gets there with 13.38M.</p>
+            <p class="probe__take"><b>Takeaway.</b> Additional parameter capacity alone cannot explain the benefit of depth.</p>
+          </div>
+          <div class="card tablecard probe__fig">
+            <div class="tablecard__head">
+              <h3>Parameter-matched L = 1 controls</h3>
+              <p class="chartcard__sub">Volleyball &middot; ResNet-18 &middot; MCA (%)</p>
+            </div>
+            <div class="table-scroll">
+              <table class="data dots" id="width-table">
+                <thead>
+                  <tr>
+                    <th scope="col" class="txt">Fusion</th>
+                    <th scope="col" class="txt">L = 1 configuration</th>
+                    <th scope="col">Params (M)</th>
+                    <th scope="col">MCA</th>
+                    <th scope="col" class="dots__axis" aria-hidden="true"><span>89</span><span>92</span><span>95</span></th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+
+        <blockquote class="pullquote reveal">
+          <p>How relational evidence is fused is as fundamental as how it is represented.</p>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- ============================== CITATION ============================== -->
+    <section class="section" id="citation">
+      <div class="container container--narrow">
+        <div class="section__head reveal">
+          <p class="eyebrow"><span class="dash"></span>07 &mdash; Citation</p>
+          <h2>Cite this work</h2>
+        </div>
+
+        <!-- Update the entry type, booktitle and year once the venue details are final. -->
+        <div class="bibtex reveal">
+          <button type="button" class="bibtex__copy" id="copy-bib" aria-label="Copy BibTeX to clipboard">Copy</button>
+<pre id="bibtex-text"><code>@misc{sivalingam2026litegar,
+  title  = {LiteGAR: Input-Adaptive Fusion for Single-Stage Relational
+            Reasoning in Group Activity Recognition},
+  author = {Sivalingam, Narthana and Sivasthigan, Santhirarajah and
+            Wijenayake, Buddhi and Godaliyadda, Roshan and
+            Herath, Vijitha and Ekanayake, Parakrama},
+  year   = {2026}
+}</code></pre>
+        </div>
+
+        <div class="ack reveal">
+          <h3 class="h-label">Acknowledgments</h3>
+          <p>We acknowledge the support received from the LK Domain Registry in publishing this paper.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================== FOOTER ============================== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a class="wordmark" href="#top" aria-label="LiteGAR, back to top"><span>Lite</span><b>GAR</b></a>
+      <p>University of Peradeniya</p>
+      <p class="footer__links">
+        <a href="assets/paper/LiteGAR.pdf" target="_blank" rel="noopener">Paper</a>
+        <a href="#video">Video</a>
+        <a href="#citation">BibTeX</a>
+        <a href="#top">Back to top &uarr;</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <dialog class="lightbox" id="lightbox" aria-label="Enlarged figure">
+    <button type="button" class="lightbox__close" aria-label="Close">&times;</button>
+    <img alt="" id="lightbox-img">
+  </dialog>
+
+  <!-- Shared chart tooltip -->
+  <div class="tip" id="tip" role="status" aria-live="polite" hidden></div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="assets/js/main.js"></script>
+</body>
+</html>
