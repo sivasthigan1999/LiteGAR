@@ -27,12 +27,10 @@ All of these are in `index.html` and marked with an HTML comment.
 
 | What | Where |
 | --- | --- |
-| Venue | The eyebrow line above the title in the hero. It currently reads "Group Activity Recognition". |
 | Code link | The **Code** button in the hero. Set its `href`, then remove `is-soon`, `aria-disabled` and the `<em>soon</em>` tag. |
 | Paper link | The **Paper** buttons in the nav and hero show "soon" and are disabled until the arXiv link is added. The three spots are marked `PAPER LINK 1 of 3` to `3 of 3`. |
 | Author links | Wrap a name in `<a href="...">` inside the `authors` list. |
-| BibTeX | The citation block uses `@misc` with the year only. Update the entry type, `booktitle` and `year` once the venue details are final. |
-| Social preview | Change the `og:image` path to the absolute URL of `assets/img/og-image.jpg` once the site is live. |
+| BibTeX | The citation block cites WACV 2027. Add page numbers once the proceedings are out. |
 
 ## Layout
 
