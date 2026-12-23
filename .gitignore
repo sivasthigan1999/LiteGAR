@@ -1,7 +1,7 @@
 # macOS
 .DS_Store
 
-# Original source files. The site serves web-safe copies from assets/
-# (assets/paper/LiteGAR.pdf and assets/video/litegar-explainer.mp4).
+# Original source files. The paper is linked from arXiv rather than hosted here,
+# and the site serves a web-safe copy of the video from assets/video/.
 /*.pdf
 /*.mp4

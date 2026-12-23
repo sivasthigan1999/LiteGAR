@@ -226,7 +226,8 @@ em { font-style: italic; }
 .affil__note { margin-left: 14px; font-size: 13px; color: var(--on-navy-3); }
 .affil__note sup { color: var(--accent); }
 
-.hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 34px; }
+.hero__actions .btn { padding: 0 17px; }
 
 .hero__visual { margin: 0; justify-self: end; width: min(100%, 470px); }
 .hero__axes { position: relative; padding: 28px 0 0 28px; }
